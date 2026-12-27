@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piko, your question buddy</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#081230;--panel:#122152;--ink:#f7f1dc;--pink:#f2c14e;--bot:#213371;--on:#0a1638}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;display:flex;justify-content:center;padding:1rem}
+main{width:100%;max-width:30rem;background:var(--panel);border-radius:1.8rem;border:2px solid #f2c14e;box-shadow:0 0 30px #f2c14e55;padding:1rem;display:flex;flex-direction:column;height:calc(100vh - 2rem);height:calc(100dvh - 2rem)}
+h1{margin:0;text-align:center;font-size:1.3rem}
+.face{font-size:3rem;text-align:center}
+#chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;padding:.8rem 0}
+.msg{padding:.7rem 1rem;border-radius:1.2rem;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:var(--bot);align-self:flex-start;border-bottom-left-radius:.3rem}
+.me{background:var(--pink);color:var(--on);align-self:flex-end;border-bottom-right-radius:.3rem}
+input,button{font:inherit;border-radius:2rem;border:2px solid var(--pink);padding:.6rem 1rem}
+input{background:var(--panel);color:var(--ink);min-width:0;width:100%}
+button{background:var(--pink);color:var(--on);font-weight:800;cursor:pointer}
+form{display:flex;gap:.5rem;margin-top:.5rem}
+#face{text-align:center;animation:float 3s ease-in-out infinite}
+#face.thinking{animation:hop .6s ease-in-out infinite}
+.ear{transform-origin:35px 52px;animation:wiggle 4s ease-in-out infinite}
+.ear.right{transform-origin:65px 52px;animation-delay:.4s}
+.eyes{transform-origin:50px 68px;animation:blink 4s infinite}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#sky span{color:#ffd76a;text-shadow:0 0 8px #f2c14e;font-size:1.2rem;position:absolute;bottom:-2rem;animation:rise linear infinite;opacity:.7}
+.msg{animation:pop .35s ease-out}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes hop{50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes wiggle{45%,55%{transform:none}50%{transform:rotate(-9deg)}}
+@keyframes blink{46%,54%{transform:none}50%{transform:scaleY(.1)}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg)}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#sky{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div id="face" aria-hidden="true">
+    <svg viewBox="0 0 100 110" width="110">
+      <g class="ear"><ellipse cx="35" cy="28" rx="11" ry="27" fill="#fff" stroke="#e58ab0" stroke-width="2"/><ellipse cx="35" cy="28" rx="5" ry="18" fill="#ffc2d8"/></g>
+      <g class="ear right"><ellipse cx="65" cy="28" rx="11" ry="27" fill="#fff" stroke="#e58ab0" stroke-width="2"/><ellipse cx="65" cy="28" rx="5" ry="18" fill="#ffc2d8"/></g>
+      <circle cx="50" cy="72" r="34" fill="#fff" stroke="#e58ab0" stroke-width="2"/>
+      <g class="eyes" fill="#4a2a44"><circle cx="38" cy="68" r="4.5"/><circle cx="62" cy="68" r="4.5"/></g>
+      <circle cx="28" cy="80" r="6" fill="#ffc2d8"/><circle cx="72" cy="80" r="6" fill="#ffc2d8"/>
+      <path d="M50 78v5m-7 0q3.5 5 7 0q3.5 5 7 0" fill="none" stroke="#4a2a44" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div id="sky" aria-hidden="true"></div>
+  <h1>Piko, your question buddy</h1>
+  <div id="chat" aria-live="polite"></div>
+  <form id="form">
+    <input id="question" placeholder="Ask me anything" aria-label="Your question" required>
+    <button id="send">Send</button>
+  </form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
