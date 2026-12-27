@@ -17,7 +17,7 @@ async function askGemini() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ contents: history }),
   });
-  if (!response.ok) throw new Error(`Error ${response.status}. Please try again later.`);
+  if (!response.ok) throw new Error(`Error ${response.status}: ${(await response.text()).slice(0, 300)}`);
   const data = await response.json();
   const parts = data.candidates?.[0]?.content?.parts ?? [];
   const answer = parts.map((part) => part.text ?? "").join("");
